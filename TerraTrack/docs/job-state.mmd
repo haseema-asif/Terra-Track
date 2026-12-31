@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Created
+  Created --> Assigned: Planner assigns active staff
+  Assigned --> Started: Assigned staff starts job
+  Started --> Completed: Valid report submitted
+  Assigned --> Failed: Failure reason supplied
+  Started --> Failed: Failure reason supplied
+  Completed --> [*]
+  Failed --> [*]

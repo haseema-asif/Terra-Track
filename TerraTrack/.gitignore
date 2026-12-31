@@ -1,0 +1,24 @@
+# IDE and build output
+.vs/
+.vscode/
+.idea/
+bin/
+obj/
+dist/
+node_modules/
+.angular/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+
+# User uploads and local databases
+uploads/
+*.db
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

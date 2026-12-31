@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph Client[Browser]
+    A[Angular Office UI]
+    B[Angular Responsive Field UI]
+    S[Angular Services and HTTP Interceptor]
+    A --> S
+    B --> S
+  end
+  S -->|HTTPS JSON + token| API[ASP.NET Core Web API]
+  subgraph Backend[Backend layers]
+    API --> AUTH[Authentication and Role Authorization]
+    AUTH --> CTRL[Controllers]
+    CTRL --> APP[Application Services / Business Rules]
+    APP --> REPO[Repository Interfaces]
+    REPO --> DAP[Dapper Repositories]
+  end
+  DAP --> DB[(MySQL)]
+  APP --> FILES[(Controlled Upload Storage)]
+  API --> SW[Swagger / OpenAPI]
